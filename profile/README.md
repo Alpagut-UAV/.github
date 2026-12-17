@@ -42,25 +42,6 @@ Tarayıcı içinde çalışan Tinkercad tarzı bölünmüş arayüzü sayesinde 
 - **Manuel Kumanda:** 3B sahne üzerindeki sanal joystick veya `WASD` / yön tuşları (`Q/E` rudder, `Shift/Ctrl` gaz) ile doğrudan uçuş.
 - **Harici UDP (SIL):** Harici Python / `pymavlink` istemcisi ile `127.0.0.1:9000` (TX) ve `127.0.0.1:9001` (RX) üzerinden CRC-16 korumalı ikili protokol haberleşmesi.
 - **USB Kart (HIL):** Chrome/Edge Web Serial API (`COMx`) veya `unity-bridge/` üzerinden STM32, ESP32, Teensy ya da Pixhawk kartlarıyla gerçek zamanlı test.
-
-### Klasör Yapısı
-
-```text
-fixed-wing-uav-sim/
-├── sim-app/                  # Bağımsız 6-DoF WebGL + Node.js Simülatörü (sıfır dış bağımlılık)
-│   ├── server.mjs            # HTTP/SSE sunucusu + UDP SIL köprüsü (TX:9000 / RX:9001)
-│   ├── flight_dynamics.mjs   # 200+ Hz RK4 kuaterniyon 6-DoF fizik ve çarpışma motoru
-│   ├── py_runner.mjs         # Yerleşik Python uçuş kodu çalıştırıcısı ve hazır presetler
-│   ├── protocol.mjs          # BinaryFrameCodec (CRC-16/CCITT-FALSE)
-│   ├── test_protocol.mjs     # Otomatik 6-DoF fizik, Python, çakılma ve UDP test paketi
-│   └── public/
-│       ├── index.html        # Tinkercad tarzı arayüz, PFD, topografik harita ve sanal kumanda
-│       └── world3d.js        # Sıfır-CDN WebGL + GLSL 3B dünya ve İHA render motoru
-├── python-client/            # Harici Python SIL / MAVLink / HIL emülatör istemcileri
-│   ├── sil_autopilot_client.py
-│   ├── pymavlink_client_example.py
-│   ├── hil_serial_emulator.py
-│   ├── controllers.py
 │   ├── protocol.py
 │   └── mock_unity_sim.py
 └── unity-bridge/             # İsteğe bağlı Unity (C#) projeleri için UDP/Serial köprüsü
