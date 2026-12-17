@@ -36,16 +36,3 @@ Tarayıcı içinde çalışan Tinkercad tarzı bölünmüş arayüzü sayesinde 
 #### 200+ Hz 6-DoF Doğrusal Olmayan Fizik Motoru (`flight_dynamics.mjs`)
 - Kuaterniyon tabanlı RK4 integrasyonu, doğrusal olmayan stall karışımı (Beard & McLain), indüklenmiş sürükleme, ters sapma (adverse yaw), yer etkisi, servo gecikme/hız sınırı, 4S/6S LiPo voltaj düşümü ve balistik faydalı yük bırakma.
 - Her 5 ms alt adımda 3B kanat ucu / burun / zemin / su / aşırı G ve `VNE` çarpışma kontrolü; çakılma anında anında kırmızı uyarı, 3B patlama/duman efekti, Seri Monitöre detaylı kırım raporu ve başlangıç noktasında otomatik yeniden başlatma.
-
-#### 4 Çalışma Modu
-- **Otonom (Python Editör):** Tarayıcıdaki Python kontrol kodunu (`ucus_kontrol(s, dt)`) doğrudan simülasyonda çalıştırma ve `.py` olarak indirme.
-- **Manuel Kumanda:** 3B sahne üzerindeki sanal joystick veya `WASD` / yön tuşları (`Q/E` rudder, `Shift/Ctrl` gaz) ile doğrudan uçuş.
-- **Harici UDP (SIL):** Harici Python / `pymavlink` istemcisi ile `127.0.0.1:9000` (TX) ve `127.0.0.1:9001` (RX) üzerinden CRC-16 korumalı ikili protokol haberleşmesi.
-- **USB Kart (HIL):** Chrome/Edge Web Serial API (`COMx`) veya `unity-bridge/` üzerinden STM32, ESP32, Teensy ya da Pixhawk kartlarıyla gerçek zamanlı test.
-│   ├── protocol.py
-│   └── mock_unity_sim.py
-└── unity-bridge/             # İsteğe bağlı Unity (C#) projeleri için UDP/Serial köprüsü
-    ├── Core/
-    ├── Protocol/
-    ├── Runtime/
-    └── Transport/
